@@ -43,9 +43,13 @@ const experienceCollection = defineCollection({
         company: z.string(),
         location: z.string().optional(),
         startDate: z.date(),
-        type: z.enum(["Full-time", "Part-time", "Internship", "Volunteer"]),
+        type: z.enum(["Full-time", "Part-time", "Internship", "Volunteer", "Event"]),
         endDate: z.date(),
-        present: z.boolean()
+        present: z.boolean(),
+        images: z.array(z.object({
+            src: z.string(),
+            alt: z.string()
+        })).optional()
     })
 });
 
